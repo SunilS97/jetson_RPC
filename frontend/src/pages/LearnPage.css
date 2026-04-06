@@ -1,0 +1,221 @@
+.learn-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    #fef3e2 0%,
+    #fce4ec 20%,
+    #e8f5e9 40%,
+    #e3f2fd 60%,
+    #f3e5f5 80%,
+    #e0f7fa 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  padding: 2rem;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.learn-content {
+  text-align: center;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.learn-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #2d3748;
+  margin-bottom: 1rem;
+}
+
+.learn-subtitle {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.25rem;
+  color: #5a6a7a;
+  margin-bottom: 3rem;
+}
+
+.version-cards {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.version-card {
+  width: 260px;
+  padding: 2rem 1.5rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.version-card:hover {
+  transform: translateY(-4px);
+}
+
+.version-card.selected {
+  transform: translateY(-4px);
+}
+
+/* Orange card (Version 1) */
+.version-card-orange {
+  background: linear-gradient(180deg, #fff5eb 0%, #ffe8d6 100%);
+  border: 2px solid transparent;
+}
+
+.version-card-orange.selected {
+  border-color: #ff9a56;
+  box-shadow: 0 4px 25px rgba(255, 154, 86, 0.3);
+}
+
+.version-name-orange {
+  color: #e67e22;
+}
+
+/* Blue card (Version 2) */
+.version-card-blue {
+  background: linear-gradient(180deg, #f0f7ff 0%, #dbeafe 100%);
+  border: 2px solid transparent;
+}
+
+.version-card-blue.selected {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 25px rgba(59, 130, 246, 0.3);
+}
+
+.version-name-blue {
+  color: #2563eb;
+}
+
+/* Green card (Version 3) */
+.version-card-green {
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 2px solid transparent;
+}
+
+.version-card-green.selected {
+  border-color: #10b981;
+  box-shadow: 0 4px 25px rgba(16, 185, 129, 0.3);
+}
+
+.version-name-green {
+  color: #059669;
+}
+
+.version-name {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.version-description {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.95rem;
+  color: #5a6a7a;
+  line-height: 1.5;
+}
+
+.learn-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.125rem;
+  font-weight: 600;
+  padding: 0.875rem 3rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-train {
+  background: linear-gradient(135deg, #ff9a56, #ff6b8a);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 107, 138, 0.4);
+}
+
+.btn-train:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 138, 0.5);
+}
+
+.btn-play {
+  background: #e2e8f0;
+  color: #a0aec0;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-play:disabled {
+  opacity: 0.7;
+}
+
+.btn-play:not(:disabled) {
+  background: white;
+  color: #3182ce;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.btn-play:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  border-color: #3182ce;
+}
+
+.back-link {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ff9a56;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: #ff6b8a;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .learn-title {
+    font-size: 2rem;
+  }
+
+  .learn-subtitle {
+    font-size: 1rem;
+  }
+
+  .version-card {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .btn {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+  }
+}

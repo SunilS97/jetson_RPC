@@ -1,0 +1,132 @@
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    #fef3e2 0%,
+    #fce4ec 20%,
+    #e8f5e9 40%,
+    #e3f2fd 60%,
+    #f3e5f5 80%,
+    #e0f7fa 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  padding: 2rem;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.home-content {
+  text-align: center;
+  max-width: 800px;
+}
+
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff9a56, #ff6b9d);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 2rem;
+}
+
+.home-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #2d3748;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.gradient-learn {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff8a65, #ff6b9d);
+  color: white;
+  padding: 0.1em 0.4em;
+  border-radius: 12px;
+}
+
+.gradient-build {
+  display: inline-block;
+  background: linear-gradient(135deg, #4dd0e1, #66bb6a);
+  color: white;
+  padding: 0.1em 0.4em;
+  border-radius: 12px;
+}
+
+.home-subtitle {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.25rem;
+  color: #5a6a7a;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+.home-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.125rem;
+  font-weight: 600;
+  padding: 0.875rem 3rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-learn {
+  background: linear-gradient(135deg, #ff9a56, #ff6b8a);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 107, 138, 0.4);
+}
+
+.btn-learn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 138, 0.5);
+}
+
+.btn-build {
+  background: white;
+  color: #3182ce;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-build:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  border-color: #3182ce;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .home-title {
+    font-size: 2.25rem;
+  }
+
+  .home-subtitle {
+    font-size: 1rem;
+  }
+
+  .btn {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+  }
+}

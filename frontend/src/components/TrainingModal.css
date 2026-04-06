@@ -1,0 +1,494 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-container {
+  background: white;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 750px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.modal-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  font-size: 1.5rem;
+  color: #718096;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background: #f7fafc;
+  border-color: #cbd5e0;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.upload-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d3748;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.upload-subtitle {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  color: #718096;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.gesture-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.gesture-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  background: #f7fafc;
+}
+
+.gesture-btn-orange {
+  color: #dd6b20;
+}
+
+.gesture-btn-orange.selected,
+.gesture-btn-orange:hover {
+  background: #fffaf0;
+  border-color: #ed8936;
+}
+
+.gesture-btn-blue {
+  color: #3182ce;
+}
+
+.gesture-btn-blue.selected,
+.gesture-btn-blue:hover {
+  background: #ebf8ff;
+  border-color: #4299e1;
+}
+
+.gesture-btn-green {
+  color: #38a169;
+}
+
+.gesture-btn-green.selected,
+.gesture-btn-green:hover {
+  background: #f0fff4;
+  border-color: #48bb78;
+}
+
+.gesture-name {
+  font-size: 1rem;
+}
+
+.gesture-count {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.capture-area {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.webcam-section {
+  flex: 1;
+  min-width: 300px;
+  border: 2px dashed #4299e1;
+  border-radius: 16px;
+  padding: 1rem;
+  background: #f7fafc;
+}
+
+.webcam-container {
+  background: #1a202c;
+  border-radius: 12px;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.webcam-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.webcam-placeholder {
+  text-align: center;
+  color: white;
+  padding: 2rem;
+}
+
+.webcam-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.webcam-hint {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+.enable-camera-btn {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #ff9a56, #ff6b8a);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.enable-camera-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 138, 0.4);
+}
+
+.camera-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #1a202c;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.camera-selector label {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.9rem;
+  color: white;
+}
+
+.camera-selector select {
+  flex: 1;
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border: none;
+  background: #2d3748;
+  color: white;
+  cursor: pointer;
+}
+
+.action-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 150px;
+}
+
+.btn-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.btn-wrapper .tooltip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2d3748;
+  color: white;
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.btn-wrapper .tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #2d3748;
+}
+
+.btn-wrapper:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.action-btn {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid #e2e8f0;
+  background: #f7fafc;
+  color: #a0aec0;
+  width: 100%;
+}
+
+.action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Enabled Capture button - orange gradient */
+.capture-btn.enabled {
+  background: linear-gradient(135deg, #ff9a56, #ff6b8a);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 107, 138, 0.4);
+}
+
+.capture-btn.enabled:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 138, 0.5);
+}
+
+/* Enabled Upload button - blue */
+.upload-btn.enabled {
+  background: linear-gradient(135deg, #4299e1, #3182ce);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 4px 15px rgba(66, 153, 225, 0.4);
+}
+
+.upload-btn.enabled:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(66, 153, 225, 0.5);
+}
+
+.action-hint {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.85rem;
+  color: #a0aec0;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.total-count {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  color: #4a5568;
+}
+
+.close-btn {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  border-radius: 50px;
+  border: 2px solid #ff9a56;
+  background: white;
+  color: #ff9a56;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #fffaf0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .capture-area {
+    flex-direction: column;
+  }
+
+  .webcam-section {
+    min-width: 100%;
+  }
+
+  .action-section {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .action-hint {
+    width: 100%;
+  }
+}
+
+/* Name Image Popup */
+.name-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+}
+
+.name-popup {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.name-popup-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2d3748;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.captured-preview {
+  background: #f7fafc;
+  border-radius: 12px;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.captured-preview img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.name-input {
+  width: 100%;
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: #4299e1;
+}
+
+.name-popup-buttons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.popup-btn {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.625rem 1.5rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.popup-btn-cancel {
+  background: #f7fafc;
+  color: #718096;
+  border: 2px solid #e2e8f0;
+}
+
+.popup-btn-cancel:hover {
+  background: #edf2f7;
+  border-color: #cbd5e0;
+}
+
+.popup-btn-save {
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  color: white;
+  box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
+}
+
+.popup-btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(72, 187, 120, 0.5);
+}
