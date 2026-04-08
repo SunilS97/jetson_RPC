@@ -1,0 +1,246 @@
+🌟 Big Picture — What Are We Building?
+
+We are building an interactive AI learning system that teaches students:
+
+“How does AI learn from data and make predictions?”
+
+But instead of boring theory, we use a fun game: Rock–Paper–Scissors.
+
+🧠 The Core Idea (Very Simple)
+
+We want students to experience this flow:
+
+I give data → AI learns → AI plays with me
+
+That’s it.
+
+🎯 What Makes This Special?
+
+Normally, AI systems are hidden black boxes.
+
+Here, students will:
+
+Create their own dataset
+Train their own AI model
+Use that model to play a game
+
+So they see the full lifecycle of AI.
+
+🖥️ Where Does Everything Run?
+
+Everything runs on a small AI computer:
+
+👉 NVIDIA Jetson Nano
+
+Think of it like:
+
+A mini server + GPU + AI machine all in one
+
+It handles:
+
+storing images
+training the model
+running predictions
+hosting the website
+🧩 The System Has 4 Main Parts
+
+Let’s break it down simply.
+
+1️⃣ The Web Page (What Students See)
+
+Students open a browser and see buttons like:
+
+[ Upload ]   [ Train ]   [ Play ]
+
+They don’t see any complexity.
+
+They just:
+
+choose a version (V1 / V2 / V3)
+upload images
+click train
+click play
+2️⃣ The Backend (The Brain of the System)
+
+This is a Python server (FastAPI).
+
+Its job is:
+
+👉 control everything safely and correctly
+
+It decides:
+
+where images go
+when training starts
+which model to use
+how gameplay runs
+3️⃣ The Dataset (Where Learning Comes From)
+
+This is just folders on the system.
+
+Example:
+
+datasets/
+   v1/
+      rock/
+      paper/
+      scissors/
+
+If a student uploads a “rock” image for V1:
+
+👉 it goes into:
+
+datasets/v1/rock/
+
+This is VERY important.
+
+Because:
+
+AI learns from how data is organized.
+
+4️⃣ The AI Engine (Where Intelligence Happens)
+
+This is powered by:
+
+👉 PyTorch
+
+It does 2 things:
+
+Training
+
+Learns from images
+
+Inference
+
+Makes predictions during gameplay
+
+🔁 Full Flow — Step by Step
+
+Now let’s walk through the entire system like a story.
+
+STEP 1 — Student Uploads Images
+
+Student chooses:
+
+Version: V2
+Label: Rock
+
+Uploads image.
+
+Backend saves it to:
+
+datasets/v2/rock/
+
+This repeats for:
+
+rock
+paper
+scissors
+STEP 2 — Student Clicks Train
+
+Now the magic starts.
+
+Backend does:
+
+train(dataset_v2)
+STEP 3 — AI Learns (Inside PyTorch)
+
+Here’s what happens internally:
+
+Images are loaded
+Each folder = label
+Neural network (AlexNet) is created
+Model starts learning patterns
+
+Example:
+
+rock → closed fist
+paper → flat hand
+scissors → two fingers
+
+After training:
+
+👉 model is saved as:
+
+models/v2/model.pth
+STEP 4 — System Stores the Model
+
+Backend remembers:
+
+V2 → models/v2/model.pth
+
+This is critical.
+
+Because later:
+
+👉 we must use the correct model
+
+STEP 5 — Student Clicks Play
+
+Student selects:
+
+Play V2
+
+Backend:
+
+Loads V2 model
+Starts webcam
+Captures live frames
+STEP 6 — AI Predicts in Real Time
+
+For each frame:
+
+image → model → prediction
+
+Example:
+
+Rock: 92%
+Paper: 5%
+Scissors: 3%
+
+System shows:
+
+👉 “Rock”
+
+STEP 7 — Video is Streamed to Browser
+
+Student sees:
+
+their hand
+AI prediction
+
+All in real-time.
+
+🔥 Most Important Concept in This Project
+
+If you remember only ONE thing, remember this:
+
+👉 Version Isolation
+
+Each version is completely separate.
+
+V1 → dataset_v1 → model_v1 → play_v1
+V2 → dataset_v2 → model_v2 → play_v2
+V3 → dataset_v3 → model_v3 → play_v3
+
+Why?
+
+Because mixing them would break learning.
+
+⚠️ What Could Go Wrong (And Why We Care)
+
+If backend is not careful:
+
+❌ Images go to wrong folder
+❌ Training uses wrong dataset
+❌ Model overwrites another version
+❌ Play uses wrong model
+
+Then:
+
+👉 students won’t learn correctly
+👉 system becomes confusing
+
+So our job is:
+
+Make all mappings strict and reliable

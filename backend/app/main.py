@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.routers import images, training
+
 app = FastAPI(
     title="Jetson RPC API",
     description="FastAPI backend for Jetson RPC",
@@ -15,6 +17,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Include routers
+app.include_router(images.router)
+app.include_router(training.router)
 
 
 @app.get("/")

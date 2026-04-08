@@ -7,9 +7,9 @@ const gestures = [
   { id: 'paper', name: 'Paper', color: 'green' },
 ];
 
-const MAX_IMAGES = 10;
+const MAX_IMAGES = 2;
 
-function TrainingModal({ version, onClose }) {
+function TrainingModal({ version, onClose, onTrainingComplete }) {
   const [selectedGesture, setSelectedGesture] = useState(null);
   const [gestureCounts, setGestureCounts] = useState({
     scissors: 0,
@@ -22,6 +22,9 @@ function TrainingModal({ version, onClose }) {
   const [capturedImage, setCapturedImage] = useState(null);
   const [showNamePopup, setShowNamePopup] = useState(false);
   const [imageName, setImageName] = useState('');
+  const [showCompletionPopup, setShowCompletionPopup] = useState(false);
+  const [isTraining, setIsTraining] = useState(false);
+  const [trainingError, setTrainingError] = useState(null);
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const canvasRef = useRef(null);
@@ -120,39 +123,119 @@ function TrainingModal({ version, onClose }) {
     const imageData = canvas.toDataURL('image/jpeg', 0.9);
     setCapturedImage(imageData);
     
-    // Generate default name
-    const count = gestureCounts[selectedGesture] + 1;
-    const defaultName = `v${version}_${selectedGesture}_${count}`;
-    setImageName(defaultName);
+    // Clear gesture input - user will type the gesture
+    setImageName('');
     
     // Show naming popup
     setShowNamePopup(true);
   };
 
-  const handleSaveImage = () => {
-    if (!imageName.trim()) {
-      alert('Please enter a name for the image');
+  const handleSaveImage = async () => {
+    const gesture = imageName.trim().toLowerCase();
+    
+    // Validate gesture
+    const validGestures = ['rock', 'paper', 'scissors'];
+    if (!gesture) {
+      alert('Please enter a gesture name (rock, paper, or scissors)');
+      return;
+    }
+    if (!validGestures.includes(gesture)) {
+      alert('Invalid gesture! Please enter: rock, paper, or scissors');
       return;
     }
     
-    // Store captured image with name (for later backend upload)
-    console.log('Saving image:', {
-      name: imageName,
-      gesture: selectedGesture,
-      version: version,
-      image: capturedImage
-    });
+    // Check if gesture limit reached
+    if (gestureCounts[gesture] >= MAX_IMAGES) {
+      alert(`${gesture.charAt(0).toUpperCase() + gesture.slice(1)} limit reached (${MAX_IMAGES}/${MAX_IMAGES})! Please upload a different gesture.`);
+      return;
+    }
     
-    // Increment count
-    setGestureCounts(prev => ({
-      ...prev,
-      [selectedGesture]: prev[selectedGesture] + 1
-    }));
+    // Construct full image name
+    const fullImageName = `v${version}_${gesture}`;
     
-    // Reset capture state
-    setCapturedImage(null);
-    setShowNamePopup(false);
-    setImageName('');
+    try {
+      // Upload to backend
+      const response = await fetch('http://localhost:8000/api/images/upload', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          image_name: fullImageName,
+          image_data: capturedImage,
+        }),
+      });
+      
+      const data = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(data.detail || 'Upload failed');
+      }
+      
+      console.log('Image uploaded successfully:', data);
+      
+      // Update count based on the gesture entered
+      const newGestureCounts = {
+        ...gestureCounts,
+        [gesture]: gestureCounts[gesture] + 1
+      };
+      const newTotalCount = newGestureCounts.scissors + newGestureCounts.rock + newGestureCounts.paper;
+      
+      // Increment count
+      setGestureCounts(newGestureCounts);
+      
+      // Reset capture state
+      setCapturedImage(null);
+      setShowNamePopup(false);
+      setImageName('');
+      
+      // Check if all images are collected
+      if (newTotalCount >= totalMax) {
+        setShowCompletionPopup(true);
+      }
+    } catch (error) {
+      console.error('Upload error:', error);
+      alert(`Upload failed: ${error.message}`);
+    }
+  };
+
+  const handleTrainMe = async () => {
+    setIsTraining(true);
+    setTrainingError(null);
+    
+    try {
+      const response = await fetch(`http://localhost:8000/api/training/train/V${version}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      
+      const data = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(data.detail?.message || data.detail?.error || 'Training failed');
+      }
+      
+      console.log('Training completed:', data);
+      
+      // Stop camera stream
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach(track => track.stop());
+      }
+      
+      // Notify parent that training is complete
+      if (onTrainingComplete) {
+        onTrainingComplete(version, data);
+      }
+      
+      onClose();
+    } catch (error) {
+      console.error('Training error:', error);
+      setTrainingError(error.message);
+    } finally {
+      setIsTraining(false);
+    }
   };
 
   const handleCancelCapture = () => {
@@ -276,14 +359,18 @@ function TrainingModal({ version, onClose }) {
             <div className="captured-preview">
               <img src={capturedImage} alt="Captured" />
             </div>
-            <input
-              type="text"
-              className="name-input"
-              value={imageName}
-              onChange={(e) => setImageName(e.target.value)}
-              placeholder="Enter image name..."
-              autoFocus
-            />
+            <div className="name-input-wrapper">
+              <span className="name-prefix">V{version}_</span>
+              <input
+                type="text"
+                className="name-input gesture-input"
+                value={imageName}
+                onChange={(e) => setImageName(e.target.value.toLowerCase())}
+                placeholder="rock / paper / scissors"
+                autoFocus
+              />
+            </div>
+            <p className="name-hint">Enter gesture: rock, paper, or scissors</p>
             <div className="name-popup-buttons">
               <button className="popup-btn popup-btn-cancel" onClick={handleCancelCapture}>
                 Cancel
@@ -292,6 +379,45 @@ function TrainingModal({ version, onClose }) {
                 Save & Upload
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Completion Popup - All Images Collected */}
+      {showCompletionPopup && (
+        <div className="completion-popup-overlay">
+          <div className="completion-popup">
+            {isTraining ? (
+              <>
+                <div className="training-spinner"></div>
+                <h2 className="completion-title">Training Your AI...</h2>
+                <p className="completion-message">
+                  Jetson is learning from your gestures.<br />
+                  This may take a minute. Please wait!
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="completion-confetti">🎉</div>
+                <h2 className="completion-title">Awesome Job!</h2>
+                <p className="completion-message">
+                  You've uploaded all {totalMax} photos!<br />
+                  Your AI is ready to learn from your gestures.
+                </p>
+                <div className="completion-stats">
+                  <span className="stat">✌️ Scissors: {gestureCounts.scissors}</span>
+                  <span className="stat">✊ Rock: {gestureCounts.rock}</span>
+                  <span className="stat">✋ Paper: {gestureCounts.paper}</span>
+                </div>
+                {trainingError && (
+                  <p className="training-error">Error: {trainingError}</p>
+                )}
+                <button className="train-me-btn" onClick={handleTrainMe} disabled={isTraining}>
+                  <span className="train-me-icon">🤖</span>
+                  Train Me!
+                </button>
+              </>
+            )}
           </div>
         </div>
       )}

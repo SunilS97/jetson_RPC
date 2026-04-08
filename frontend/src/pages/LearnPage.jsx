@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TrainingModal from '../components/TrainingModal';
 import './LearnPage.css';
@@ -27,7 +27,35 @@ const versions = [
 function LearnPage() {
   const [selectedVersion, setSelectedVersion] = useState(2);
   const [showTrainingModal, setShowTrainingModal] = useState(false);
+  const [trainedVersions, setTrainedVersions] = useState({});
   const navigate = useNavigate();
+
+  // Check which versions have trained models on mount
+  useEffect(() => {
+    const checkTrainedVersions = async () => {
+      const trained = {};
+      for (const v of [1, 2, 3]) {
+        try {
+          const response = await fetch(`http://localhost:8000/api/training/status/V${v}`);
+          const data = await response.json();
+          trained[v] = data.has_trained_model;
+        } catch {
+          trained[v] = false;
+        }
+      }
+      setTrainedVersions(trained);
+    };
+    checkTrainedVersions();
+  }, []);
+
+  const handleTrainingComplete = (version, data) => {
+    console.log(`Training complete for V${version}:`, data);
+    setTrainedVersions(prev => ({ ...prev, [version]: true }));
+    // Navigate to home after successful training
+    navigate('/');
+  };
+
+  const isSelectedVersionTrained = trainedVersions[selectedVersion] === true;
 
   return (
     <div className="learn-container">
@@ -61,7 +89,10 @@ function LearnPage() {
           >
             Train
           </button>
-          <button className="btn btn-play" disabled>
+          <button 
+            className={`btn btn-play ${isSelectedVersionTrained ? 'enabled' : ''}`}
+            disabled={!isSelectedVersionTrained}
+          >
             Play
           </button>
         </div>
@@ -75,6 +106,7 @@ function LearnPage() {
         <TrainingModal
           version={selectedVersion}
           onClose={() => setShowTrainingModal(false)}
+          onTrainingComplete={handleTrainingComplete}
         />
       )}
     </div>

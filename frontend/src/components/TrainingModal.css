@@ -437,6 +437,49 @@
   object-fit: contain;
 }
 
+.name-input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+  transition: border-color 0.2s ease;
+}
+
+.name-input-wrapper:focus-within {
+  border-color: #4299e1;
+}
+
+.name-prefix {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 0.5rem 0.75rem 1rem;
+  background: #edf2f7;
+  color: #4a5568;
+  white-space: nowrap;
+}
+
+.name-input.gesture-input {
+  flex: 1;
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  padding: 0.75rem 1rem 0.75rem 0.5rem;
+  border: none;
+  outline: none;
+  margin: 0;
+  border-radius: 0;
+}
+
+.name-hint {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.8rem;
+  color: #718096;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
 .name-input {
   width: 100%;
   font-family: 'Baloo 2', cursive;
@@ -491,4 +534,156 @@
 .popup-btn-save:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(72, 187, 120, 0.5);
+}
+
+/* Completion Popup - All Images Collected */
+.completion-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.completion-popup {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 25px 80px rgba(102, 126, 234, 0.5);
+  animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.completion-confetti {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.completion-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.completion-message {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.completion-stats {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.completion-stats .stat {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.95rem;
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+}
+
+.train-me-btn {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 1rem 3rem;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  color: #764ba2;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(252, 182, 159, 0.5);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.train-me-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 35px rgba(252, 182, 159, 0.7);
+}
+
+.train-me-icon {
+  font-size: 1.75rem;
+}
+
+/* Training Spinner */
+.training-spinner {
+  width: 80px;
+  height: 80px;
+  border: 6px solid #e2e8f0;
+  border-top: 6px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1.5rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Training Error */
+.training-error {
+  color: #e53e3e;
+  background: #fed7d7;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+/* Disabled Train Button */
+.train-me-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
